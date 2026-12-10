@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091301-A2D6-FixedCapacityLiminalBurningLargeHypercubes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every fixed integer $k\\ge 2$ there is a natural-number dimension threshold $N_k$ such that for every $n\\ge N_k$ the persistent-reveal $k$-liminal burning number of the hypercube satisfies\n$$b_k(Q_n)=n-1.$$\nIn other words, find a sufficient dimension threshold depending only on $k$.",
+          "title": "Bonato–Marbach–Marcoux–Mishura large-hypercube liminal burning conjecture (fixed capacity k ≥ 2)",
+          "value": "This identifies the exact optimal game length when the dimension grows with a fixed menu capacity. A sufficient threshold describes when the upper bound $n-1$ becomes sharp."
+        },
+        "zh": {
+          "statement": "证明对每个固定整数 $k\\ge 2$，存在一个自然数维数阈值 $N_k$，使得对每个 $n\\ge N_k$，持续揭示规则下超立方体的 $k$-临界燃烧数满足\n$$b_k(Q_n)=n-1.$$\n也就是求出一个仅依赖于 $k$ 的充分维数阈值。",
+          "title": "Bonato–Marbach–Marcoux–Mishura 大超立方体临界燃烧猜想（固定容量 k ≥ 2）",
+          "value": "这确定了菜单容量固定且超立方体维数充分大时的最优游戏长度。充分阈值刻画了上界 $n-1$ 何时达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anthony Bonato",
+          "Trent G. Marbach",
+          "John Marcoux",
+          "Teddy Mishura"
+        ],
+        "locator": "§2 (Hypercubes), p. 7, unnumbered conjecture immediately after Corollary 7: “We conjecture that if k is a positive integer, then there exists an integer nₖ such that bₖ(Qₙ) = n−1 for all n ≥ nₖ.” The case k = 1 is excluded here in accordance with Theorem 3 on p. 5.",
+        "path": "README.md",
+        "prior_credit": "Bonato, Marbach, Marcoux and Mishura posed the large-dimension conjecture after Corollary 7 in arXiv:2505.10727v1. Theorems 5 and 6 and Corollary 7 settle capacities 2, 4 and 3. The fixed TrureTuring theorem fixed_k_burning_time_eq supplies the witness Nₖ = 4k + 5 for every k ≥ 2 under persistent reveal eligibility.",
+        "revision": "7b4770a9d1d5f3788dc2867ac8db13e6ed35a4fe",
+        "sha256": "711812826375629744e790c6b544d60ebed3cdd99f604304be073a98ce18e1b4"
+      },
+      "state": "preparing",
+      "target_digest": "6dddc6906c80f5000eb7b6d6be1d812756cff9510dceb644ea501a986a5b878b"
+    }
+  }
 }
