@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零维仍有空坐标集这个顶点。论文使用正维数，最终阈值可提高到正数。",
+      "clause": "cube",
+      "conclusion": "spread 通过 a ∆ {i} 遍历一个顶点的全部邻点，并保留原已燃烧集。",
+      "definitions": "将 Fin n 的编号 i 对应到 [n] 的 i+1，子集与顶点逐个对应。",
+      "dependencies": "此处依赖 Mathlib 的 Fin、Finset、univ、biUnion 和对称差。",
+      "hypotheses": "两个顶点的对称差恰为一个坐标时相邻。传播以此前燃烧的顶点为起点。",
+      "nonvacuity": "空坐标集始终是顶点。对正维数取任意坐标即可翻转并得到不同邻点。",
+      "quantifiers": "顶点是每一固定维数下全部坐标子集。邻接条件作用于每一对顶点。",
+      "scope_and_credit": "论文第 4 页定义 Q_n 与邻接关系。冻结目标只改变了坐标的编号起点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "容量一由第 5 页定理 3 单独处理。目标的容量下界明确是二。",
+      "clause": "capacity",
+      "conclusion": "同一容量的所有合格维数共用同一个阈值，阈值的选择位于维数量词之前。",
+      "definitions": "k 是允许揭示的新顶点容量，也是 FixedCapacityCube.Wins 的固定参数。",
+      "dependencies": "容量与菜单等式中的 min k f 联用，定理 3 给出采用此下界的理由。",
+      "hypotheses": "取满足 2≤k 的自然数与取满足 k≥2 的整数等价，包含最小的容量二。",
+      "nonvacuity": "容量二和所有更大的自然数均满足下界，每一合法容量对应无限多个合格维数。",
+      "quantifiers": "先全称量化自然数容量 k，在 k≥2 下选择阈值，最后全称量化达到阈值的维数。",
+      "scope_and_credit": "论文四位作者在第 7 页推论 7 后提出猜想。冻结题名明确标明 k≥2。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从空初态出发，零轮无法烧掉任何顶点。已烧尽的中间状态在零轮可以完成。",
+      "clause": "initial-state",
+      "conclusion": "当没有剩余轮数时，确实只在已燃烧集等于全集的情况下完成。",
+      "definitions": "burned 是已燃烧集合，revealed 记录全部曾揭示顶点。零轮只检查燃烧集。",
+      "dependencies": "这一义务由 Wins 的零轮分支与 burningTime 的两个空集参数共同实现。",
+      "hypotheses": "第 2 页指定所有顶点初始未燃烧且未揭示。burningTime 使用 Wins k t ∅ ∅。",
+      "nonvacuity": "超立方体始终包含空坐标集，因此空初态在零轮确实无法完成。",
+      "quantifiers": "对任何初始或中间状态定义剩余轮数为零时的获胜条件。燃烧数使用两个空集合。",
+      "scope_and_credit": "空初态见论文第 2 页。冻结递归的零轮条件是对游戏完成标准的直接表达。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最后一个顶点还可以由当前轮点燃。点燃后全满的状态由递归完成判据接收。",
+      "clause": "propagation",
+      "conclusion": "传播完成时当前轮计作最后一轮。其余情形使用菜单和点燃规则进入剩余回合。",
+      "definitions": "spread 是旧燃烧集与其邻点之并，univ 是超立方体的全体顶点。",
+      "dependencies": "依赖超立方体的邻接定义和 Wins 的两种轮数分支。新一轮使用更新状态。",
+      "hypotheses": "传播只使用此前已燃烧顶点的邻点，且无论邻点是否揭示都可以烧到。",
+      "nonvacuity": "开局时传播空集仍为空，必须进入选择。随后可仅由传播完成。",
+      "quantifiers": "对每个正剩余轮数先从轮初已燃烧集传播一层，再判定是否需要玩家行动。",
+      "scope_and_credit": "论文第 1 页明确先传播后点燃。第 5 页定理 3 的证明按传播后的状态选择。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "候选数少于容量时，合法菜单等于候选全集。候选为空时菜单也为空。",
+      "clause": "reveal",
+      "conclusion": "阻挠者可选择任何合法菜单，故 Lean 对所有合法菜单要求存在相应应对。",
+      "definitions": "从全体顶点中扣除传播后已燃烧集合与历史揭示集合，所得集合是新鲜候选。",
+      "dependencies": "依赖 spread、revealed、有限集合差及基数。选择完成后将菜单并入揭示集。",
+      "hypotheses": "菜单须为新鲜候选子集，势须为容量和候选数的较小者。计算使用传播后状态。",
+      "nonvacuity": "有限候选集总可取指定大小的子集，因而量词不会因缺少合法菜单而真。",
+      "quantifiers": "对于满足两个合法性条件的每个有限菜单，纵火者必须有应对。",
+      "scope_and_credit": "论文第 2 页的常规揭示和不足容量规则在冻结稿中合并为 min 表达式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "没有新候选而还未燃尽时，所有尚未燃烧的顶点都已揭示，仍有合法点燃。",
+      "clause": "ignition",
+      "conclusion": "纵火者可对所给菜单作依赖当前局面的选择，并在更少的剩余轮数中保证获胜。",
+      "definitions": "revealed ∪ menu 是历来全部揭示。扣除传播后已燃烧的顶点得到全部许可点。",
+      "dependencies": "此条用菜单约束、传播及旧揭示状态更新两个集合，继续调用剩余时限的 Wins。",
+      "hypotheses": "点燃须选择尚未燃烧且已揭示的顶点。揭示集合累积，燃烧集合插入点燃顶点。",
+      "nonvacuity": "候选非空时 k≥2 使每个合法菜单非空。没有新鲜候选时存在历史揭示的未燃点。",
+      "quantifiers": "先给定阻挠者的菜单，再存在一个符合条件的点燃顶点，最后递归检查其后状态。",
+      "scope_and_credit": "第 2 页对比撤销揭示变体，第 3 页首轮全揭示和第 7–8 页定理 10 都支持持续资格。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若仅凭传播结束，本轮也计数。若点燃后结束，递归接受燃烧集已满的状态。",
+      "clause": "optimal-horizon",
+      "conclusion": "获胜时限集合非空，在自然数上取下确界得到最小元，此值对应双方最优游戏长度。",
+      "definitions": "从两个空集合出发的最少保证获胜轮数就是 b_k(Q_n)，以自然数 sInf 表示。",
+      "dependencies": "依赖传播、合法菜单、可点燃点及 Wins 的递归，再对自然数获胜时限取 sInf。",
+      "hypotheses": "有限图中燃烧单调。每轮要么传播完成，要么仍可点燃至少一个此前未燃的顶点。",
+      "nonvacuity": "每个未结束的回合至少燃烧一个新点，因此 2^n 轮给出有限获胜上界。",
+      "quantifiers": "对所有自然数时限取纵火者可保证完成的集合，递归每轮先全称菜单再存在应对。",
+      "scope_and_credit": "论文第 2 页确定双方的优化方向与符号 b_k(G)。此处取相应游戏值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可将整数阈值提高到至少二，在此范围自然数减法等于常规的 n−1。",
+      "clause": "eventual-equality",
+      "conclusion": "结论等于 n−1，蕴含精确的上界和下界。给出 N 的充分取值满足求阈值的要求。",
+      "definitions": "burningTime k n 是持续揭示下的最优游戏长度。N 是仅依赖先固定容量的充分阈值。",
+      "dependencies": "该结论依赖冻结目标中的超立方体和游戏诸定义。统一阈值由后续解答提供。",
+      "hypotheses": "题面和 Lean 均要求容量至少二、维数达到阈值，游戏初态与规则均沿前述定义。",
+      "nonvacuity": "选定自然数 N 后仍有无限多个维数满足 N≤n。固定上游登记具体取 N=4k+5。",
+      "quantifiers": "对每个 k≥2 先选定自然数阈值 N，再对所有 N≤n 的自然数维数要求等式。",
+      "scope_and_credit": "四位论文作者于第 7 页推论 7 后提出猜想。统一充分阈值归功于后来 TrureTuring 的结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同页记载 CL(Q_1)=2。排除容量一仅需要维数至少二时的定理 3。",
+      "clause": "capacity-one",
+      "conclusion": "容量一的值 n 排除了其最终等于 n−1。冻结目标用 2≤k 表明订正后的范围。",
+      "definitions": "论文第 2 页识别 b_1(G) 与冷却数。第 5 页定理 3 给出 b_1(Q_n)=CL(Q_n)=n。",
+      "dependencies": "范围裁定依赖论文原句及同篇定理 3。固定 Lean 目标把例外体现为容量下界。",
+      "hypotheses": "对任何拟定阈值，总可取一个既达到阈值又至少为二的维数。",
+      "nonvacuity": "可选择任意大的 n≥2，且这时 n 和 n−1 的值不同，容量一的例外确实发生。",
+      "quantifiers": "第 5 页定理 3 对每个 n≥2 计算容量一。冻结目标量化其余所有正整数容量。",
+      "scope_and_credit": "论文四位作者证明容量一结果并回应参考文献 [13]。后续证明覆盖修正后的容量范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5b652c39a5f9ba48b0cc200c7ada9085f7b885fdd78d8d5a97bf32ba33cd6aee",
+  "repository": "lean4human/L4H-20261210-091301-A2D6-FixedCapacityLiminalBurningLargeHypercubes",
+  "reviewer_operation": "site-review-vCB4E0mk0SdWMr7O8ihzAQTgaKa8M4J9UOcTPKy3o_k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已将布尔超立方体、容量、空初态、传播与终局、新鲜揭示、持续点燃资格、双方最优时限和最终等式逐项对照冻结 README 与 Target。第 5 页定理 3 确认容量一例外。第 3 页首轮全揭示的归约及第 7–8 页定理 10 第二轮使用首轮揭示点的作法，确定了第 2 页游戏定义在本题采用的持续资格。冻结命题保留第 7 页固定容量至少二时的充分阈值和精确等式。",
+  "source_digest": "711812826375629744e790c6b544d60ebed3cdd99f604304be073a98ce18e1b4",
+  "target_id": "proposition"
+}

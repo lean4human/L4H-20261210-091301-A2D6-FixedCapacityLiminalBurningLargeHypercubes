@@ -24,6 +24,30 @@
           "value": "这确定了菜单容量固定且超立方体维数充分大时的最优游戏长度。充分阈值刻画了上界 $n-1$ 何时达到。"
         }
       },
+      "review": {
+        "boundary_cases": "可把阈值取到至少二。递归覆盖剩余零轮、传播时终局及剩余新顶点数小于容量或为空。",
+        "correspondence": {
+          "conclusion": "从空初态能保证完成的最少回合数恰为维数减一。这个等式同时包含上界和下界。",
+          "correspondence": "每轮先传播。对每个合法揭示菜单均须有一个点燃应对，递归保留历史揭示。自然数 sInf 取得获胜时限最小值。",
+          "definitions": "第 4 页的布尔超立方体与 Finset (Fin n) 对应。第 2–3 页及定理 10 的游戏模型用 spread、Wins 和 burningTime 定义。",
+          "hypotheses": "容量固定且至少为二。阈值仅依赖容量，维数达到该阈值。游戏的初始燃烧集与揭示集均为空。",
+          "reviewer": "site-review-vCB4E0mk0SdWMr7O8ihzAQTgaKa8M4J9UOcTPKy3o_k",
+          "scope": "第 5 页定理 3 处理容量一，第 7 页猜想在可成立的范围覆盖所有固定容量至少二。原文特例与后来统一证明各有出处。",
+          "source_statement": "第 7 页推论 7 后的未编号猜想，按第 5 页定理 3 取容量至少二的范围。"
+        },
+        "dependencies": "冻结目标使用 Mathlib 有限集、对称差和自然数下确界。论文第 1–5 页和第 7–8 页提供定义、规则及阈值命题。",
+        "domains": "容量、阈值、维数及剩余回合数都是自然数。顶点、顶点状态和菜单用有限集表示。",
+        "evidence": {
+          "audit_sha256": "1eac9e4fb124387e618ca530e9eb1153637b94e6f143884d330b0c50aed17d4a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5b652c39a5f9ba48b0cc200c7ada9085f7b885fdd78d8d5a97bf32ba33cd6aee"
+        },
+        "nonvacuity": "任何状态都有合法菜单。未燃尽时总有点燃选项，故在顶点数那么多轮内可保证完成。",
+        "preparer": "site-publication-7b4770a9d1d5f3788dc2867ac8db13e6ed35a4fe",
+        "reviewer": "site-review-vCB4E0mk0SdWMr7O8ihzAQTgaKa8M4J9UOcTPKy3o_k",
+        "source_sha256": "711812826375629744e790c6b544d60ebed3cdd99f604304be073a98ce18e1b4",
+        "target_digest": "6dddc6906c80f5000eb7b6d6be1d812756cff9510dceb644ea501a986a5b878b"
+      },
       "source": {
         "authors": [
           "Anthony Bonato",
@@ -37,7 +61,7 @@
         "revision": "7b4770a9d1d5f3788dc2867ac8db13e6ed35a4fe",
         "sha256": "711812826375629744e790c6b544d60ebed3cdd99f604304be073a98ce18e1b4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6dddc6906c80f5000eb7b6d6be1d812756cff9510dceb644ea501a986a5b878b"
     }
   }
