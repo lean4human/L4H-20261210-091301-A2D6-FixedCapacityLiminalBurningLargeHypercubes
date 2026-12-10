@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Q_n$ be the Boolean hypercube with vertex set $\\mathcal P(\\{1,\\ldots,n\\})$, where two vertices are adjacent when their symmetric difference has size one.",
+      "id": "cube",
+      "lean_fragment": "abbrev FixedCapacityCube.Vertex (n : ℕ) := Finset (Fin n)\n\n/-- Propagate from every previously burned vertex by one graph step. -/\ndef FixedCapacityCube.spread {n : ℕ}\n    (burned : Finset (FixedCapacityCube.Vertex n)) : Finset (FixedCapacityCube.Vertex n) :=\n  burned ∪ burned.biUnion (fun a => (univ : Finset (Fin n)).image fun i => a ∆ {i})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The capacity $k$ is a fixed integer with $k\\ge 2$.",
+      "id": "capacity",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Initially no vertices are burned or revealed.",
+      "id": "initial-state",
+      "lean_fragment": "  | 0, burned, _ => burned = univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each round, fire first spreads to every neighbor of a previously burned vertex. If every vertex is burned, the round completes the game.",
+      "id": "propagation",
+      "lean_fragment": "  | t + 1, burned, revealed =>\n    FixedCapacityCube.spread burned = univ ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Otherwise the Saboteur reveals $\\min(k,f)$ fresh vertices, where $f$ is the number of unburned, unrevealed vertices after propagation.",
+      "id": "reveal",
+      "lean_fragment": "      ∀ menu : Finset (FixedCapacityCube.Vertex n),\n        (menu ⊆ univ \\ (FixedCapacityCube.spread burned ∪ revealed) ∧\n          menu.card = min k (univ \\ (FixedCapacityCube.spread burned ∪ revealed)).card) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Arsonist must ignite one unburned vertex from all vertices revealed so far, including the new reveals.",
+      "id": "ignition",
+      "lean_fragment": "        ∃ a ∈ (revealed ∪ menu) \\ FixedCapacityCube.spread burned,\n          FixedCapacityCube.Wins k t (insert a (FixedCapacityCube.spread burned)) (revealed ∪ menu)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Saboteur maximizes and the Arsonist minimizes the number of rounds required to burn every vertex. Write $b_k(Q_n)$ for this optimal number, equivalently the least horizon within which the Arsonist can guarantee that every vertex is burned.",
+      "id": "optimal-horizon",
+      "lean_fragment": "noncomputable def FixedCapacityCube.burningTime (k n : ℕ) : ℕ :=\n  sInf {t | FixedCapacityCube.Wins (n := n) k t ∅ ∅}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every fixed integer $k\\ge 2$ there is a natural-number dimension threshold $N_k$ such that for every $n\\ge N_k$ the persistent-reveal $k$-liminal burning number of the hypercube satisfies\n$$b_k(Q_n)=n-1.$$\nIn other words, find a sufficient dimension threshold depending only on $k$.",
+      "id": "eventual-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    FixedCapacityCube.burningTime k n = n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper's Theorem 3 gives $b_1(Q_n)=n$ for $n\\ge 2$, so the large-dimension conjecture is restricted to $k\\ge 2$.",
+      "id": "capacity-one",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b4770a9d1d5f3788dc2867ac8db13e6ed35a4fe",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition models propagation and persistent reveals on the Boolean hypercube and asks for a sufficient dimension threshold for each fixed capacity at least two.",
+      "credit": "Anthony Bonato, Trent G. Marbach, John Marcoux and Teddy Mishura posed the conjecture after Corollary 7 of arXiv:2505.10727v1. The later TrureTuring declaration fixed_k_burning_time_eq gives the uniform threshold 4k+5.",
+      "motivation": "For a fixed menu capacity, the conjecture asks when the exact optimal length is one less than the dimension. The source established this for capacities two, three and four.",
+      "statement": "Prove that for every fixed integer $k\\ge 2$ there is a natural-number dimension threshold $N_k$ such that for every $n\\ge N_k$ the persistent-reveal $k$-liminal burning number of the hypercube satisfies\n$$b_k(Q_n)=n-1.$$\nIn other words, find a sufficient dimension threshold depending only on $k$.",
+      "title": "Bonato–Marbach–Marcoux–Mishura large-hypercube liminal burning conjecture (fixed capacity k ≥ 2)"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化布尔超立方体上的一步传播、持续揭示和双方最优博弈，并为每个不低于二的固定容量要求一个充分维数阈值。",
+      "credit": "Anthony Bonato、Trent G. Marbach、John Marcoux 和 Teddy Mishura 在 arXiv:2505.10727v1 第 7 页推论 7 后提出猜想。后来 TrureTuring 的固定声明 fixed_k_burning_time_eq 给出统一充分阈值 4k+5。",
+      "motivation": "固定菜单容量后，作者询问维数充分大时最优轮数是否恰为维数减一。这推广了论文对容量二、三和四的精确结果。",
+      "statement": "证明对每个固定整数 $k\\ge 2$，存在一个自然数维数阈值 $N_k$，使得对每个 $n\\ge N_k$，持续揭示规则下超立方体的 $k$-临界燃烧数满足\n$$b_k(Q_n)=n-1.$$\n也就是求出一个仅依赖于 $k$ 的充分维数阈值。",
+      "title": "Bonato–Marbach–Marcoux–Mishura 大超立方体临界燃烧猜想（固定容量 k ≥ 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091301-A2D6-FixedCapacityLiminalBurningLargeHypercubes",
+  "review_scope": {
+    "boundary_cases": "可把阈值取到至少二。递归覆盖剩余零轮、传播时终局及剩余新顶点数小于容量或为空。",
+    "correspondence": {
+      "conclusion": "从空初态能保证完成的最少回合数恰为维数减一。这个等式同时包含上界和下界。",
+      "correspondence": "每轮先传播。对每个合法揭示菜单均须有一个点燃应对，递归保留历史揭示。自然数 sInf 取得获胜时限最小值。",
+      "definitions": "第 4 页的布尔超立方体与 Finset (Fin n) 对应。第 2–3 页及定理 10 的游戏模型用 spread、Wins 和 burningTime 定义。",
+      "hypotheses": "容量固定且至少为二。阈值仅依赖容量，维数达到该阈值。游戏的初始燃烧集与揭示集均为空。",
+      "reviewer": "site-review-vCB4E0mk0SdWMr7O8ihzAQTgaKa8M4J9UOcTPKy3o_k",
+      "scope": "第 5 页定理 3 处理容量一，第 7 页猜想在可成立的范围覆盖所有固定容量至少二。原文特例与后来统一证明各有出处。",
+      "source_statement": "第 7 页推论 7 后的未编号猜想，按第 5 页定理 3 取容量至少二的范围。"
+    },
+    "dependencies": "冻结目标使用 Mathlib 有限集、对称差和自然数下确界。论文第 1–5 页和第 7–8 页提供定义、规则及阈值命题。",
+    "domains": "容量、阈值、维数及剩余回合数都是自然数。顶点、顶点状态和菜单用有限集表示。",
+    "nonvacuity": "任何状态都有合法菜单。未燃尽时总有点燃选项，故在顶点数那么多轮内可保证完成。",
+    "preparer": "site-publication-7b4770a9d1d5f3788dc2867ac8db13e6ed35a4fe",
+    "reviewer": "site-review-vCB4E0mk0SdWMr7O8ihzAQTgaKa8M4J9UOcTPKy3o_k",
+    "source_sha256": "711812826375629744e790c6b544d60ebed3cdd99f604304be073a98ce18e1b4",
+    "target_digest": "6dddc6906c80f5000eb7b6d6be1d812756cff9510dceb644ea501a986a5b878b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anthony Bonato",
+      "Trent G. Marbach",
+      "John Marcoux",
+      "Teddy Mishura"
+    ],
+    "locator": "§2 (Hypercubes), p. 7, unnumbered conjecture immediately after Corollary 7: “We conjecture that if k is a positive integer, then there exists an integer nₖ such that bₖ(Qₙ) = n−1 for all n ≥ nₖ.” The case k = 1 is excluded here in accordance with Theorem 3 on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Bonato, Marbach, Marcoux and Mishura posed the large-dimension conjecture after Corollary 7 in arXiv:2505.10727v1. Theorems 5 and 6 and Corollary 7 settle capacities 2, 4 and 3. The fixed TrureTuring theorem fixed_k_burning_time_eq supplies the witness Nₖ = 4k + 5 for every k ≥ 2 under persistent reveal eligibility.",
+    "revision": "7b4770a9d1d5f3788dc2867ac8db13e6ed35a4fe",
+    "sha256": "711812826375629744e790c6b544d60ebed3cdd99f604304be073a98ce18e1b4"
+  },
+  "source_digest": "711812826375629744e790c6b544d60ebed3cdd99f604304be073a98ce18e1b4",
+  "sources": {
+    "README.md": {
+      "sha256": "711812826375629744e790c6b544d60ebed3cdd99f604304be073a98ce18e1b4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped symmDiff\n\nabbrev FixedCapacityCube.Vertex (n : ℕ) := Finset (Fin n)\n\n/-- Propagate from every previously burned vertex by one graph step. -/\ndef FixedCapacityCube.spread {n : ℕ}\n    (burned : Finset (FixedCapacityCube.Vertex n)) : Finset (FixedCapacityCube.Vertex n) :=\n  burned ∪ burned.biUnion (fun a => (univ : Finset (Fin n)).image fun i => a ∆ {i})\n\n/-- Winning within the given number of rounds, with all previous reveals retained. -/\ndef FixedCapacityCube.Wins {n : ℕ} (k : ℕ) :\n    ℕ → Finset (FixedCapacityCube.Vertex n) → Finset (FixedCapacityCube.Vertex n) → Prop\n  | 0, burned, _ => burned = univ\n  | t + 1, burned, revealed =>\n    FixedCapacityCube.spread burned = univ ∨\n      ∀ menu : Finset (FixedCapacityCube.Vertex n),\n        (menu ⊆ univ \\ (FixedCapacityCube.spread burned ∪ revealed) ∧\n          menu.card = min k (univ \\ (FixedCapacityCube.spread burned ∪ revealed)).card) →\n        ∃ a ∈ (revealed ∪ menu) \\ FixedCapacityCube.spread burned,\n          FixedCapacityCube.Wins k t (insert a (FixedCapacityCube.spread burned)) (revealed ∪ menu)\n\n/-- The least winning horizon starting with no burned or revealed vertices. -/\nnoncomputable def FixedCapacityCube.burningTime (k n : ℕ) : ℕ :=\n  sInf {t | FixedCapacityCube.Wins (n := n) k t ∅ ∅}\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    FixedCapacityCube.burningTime k n = n - 1\n",
+    "state": "preparing",
+    "target_digest": "6dddc6906c80f5000eb7b6d6be1d812756cff9510dceb644ea501a986a5b878b"
+  },
+  "target_id": "proposition"
+}
